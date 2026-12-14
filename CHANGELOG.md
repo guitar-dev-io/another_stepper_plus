@@ -1,0 +1,4 @@
+## 1.0.0
+
+- Initial release as a maintained fork of `another_stepper` 1.2.2.
+- Removed the unused `scrollPhysics` parameter from `AnotherStepper`.
