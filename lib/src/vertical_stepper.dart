@@ -68,22 +68,34 @@ class VerticalStepperItem extends StatelessWidget {
       const SizedBox(width: 8),
       Expanded(
         child: Column(
-          crossAxisAlignment: isInverted ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+          crossAxisAlignment: isInverted
+              ? CrossAxisAlignment.end
+              : CrossAxisAlignment.start,
           children: [
             if (item.title != null)
               Text(
                 item.title!.text,
                 textAlign: TextAlign.start,
-                style: item.title!.textStyle ??
-                    const TextStyle(fontSize: 14, color: Colors.black, fontWeight: FontWeight.w600),
+                style:
+                    item.title!.textStyle ??
+                    const TextStyle(
+                      fontSize: 14,
+                      color: Colors.black,
+                      fontWeight: FontWeight.w600,
+                    ),
               ),
             if (item.subtitle != null) ...[
               const SizedBox(height: 8),
               Text(
                 item.subtitle!.text,
                 textAlign: TextAlign.start,
-                style: item.subtitle!.textStyle ??
-                    const TextStyle(fontSize: 12, color: Colors.grey, fontWeight: FontWeight.w500),
+                style:
+                    item.subtitle!.textStyle ??
+                    const TextStyle(
+                      fontSize: 12,
+                      color: Colors.grey,
+                      fontWeight: FontWeight.w500,
+                    ),
               ),
             ],
           ],

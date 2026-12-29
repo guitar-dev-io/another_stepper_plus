@@ -44,8 +44,9 @@ class AnotherStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var crossAxisAlign =
-        stepperDirection == Axis.horizontal ? CrossAxisAlignment.end : CrossAxisAlignment.start;
+    var crossAxisAlign = stepperDirection == Axis.horizontal
+        ? CrossAxisAlignment.end
+        : CrossAxisAlignment.start;
     if (inverted) {
       crossAxisAlign = crossAxisAlign == CrossAxisAlignment.end
           ? CrossAxisAlignment.start

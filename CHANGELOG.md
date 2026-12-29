@@ -1,3 +1,8 @@
+## 1.0.1
+
+- Added an example app and README screenshots covering every option.
+- Formatted the source with `dart format`.
+
 ## 1.0.0
 
 - Initial release as a maintained fork of `another_stepper` 1.2.2.

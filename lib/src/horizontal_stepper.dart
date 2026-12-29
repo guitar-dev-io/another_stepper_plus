@@ -35,7 +35,9 @@ class HorizontalStepperItem extends StatelessWidget {
     return Flexible(
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: isInverted ? MainAxisAlignment.start : MainAxisAlignment.end,
+        mainAxisAlignment: isInverted
+            ? MainAxisAlignment.start
+            : MainAxisAlignment.end,
         children: isInverted ? getInvertedChildren() : getChildren(),
       ),
     );
@@ -48,8 +50,13 @@ class HorizontalStepperItem extends StatelessWidget {
           child: Text(
             item.title!.text,
             textAlign: TextAlign.center,
-            style: item.title!.textStyle ??
-                const TextStyle(fontSize: 14, color: Colors.black, fontWeight: FontWeight.w600),
+            style:
+                item.title!.textStyle ??
+                const TextStyle(
+                  fontSize: 14,
+                  color: Colors.black,
+                  fontWeight: FontWeight.w600,
+                ),
           ),
         ),
         const SizedBox(height: 4),
@@ -59,8 +66,13 @@ class HorizontalStepperItem extends StatelessWidget {
           child: Text(
             item.subtitle!.text,
             textAlign: TextAlign.center,
-            style: item.subtitle!.textStyle ??
-                const TextStyle(fontSize: 12, color: Colors.grey, fontWeight: FontWeight.w500),
+            style:
+                item.subtitle!.textStyle ??
+                const TextStyle(
+                  fontSize: 12,
+                  color: Colors.grey,
+                  fontWeight: FontWeight.w500,
+                ),
           ),
         ),
         const SizedBox(height: 8),

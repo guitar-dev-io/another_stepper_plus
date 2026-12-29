@@ -1,6 +1,6 @@
 name: another_stepper_plus
 description: A maintained fork of the discontinued another_stepper. Customizable horizontal and vertical stepper widgets for Flutter.
-version: 1.0.0
+version: 1.0.1
 repository: https://github.com/guitar-dev-io/another_stepper_plus
 
 environment:

@@ -69,8 +69,13 @@ class DotProvider extends StatelessWidget {
     final dot = SizedBox(
       height: iconHeight,
       width: iconWidth,
-      child: item.iconWidget ??
-          StepperDot(index: index, totalLength: totalLength, activeIndex: activeIndex),
+      child:
+          item.iconWidget ??
+          StepperDot(
+            index: index,
+            totalLength: totalLength,
+            activeIndex: activeIndex,
+          ),
     );
     if (index <= activeIndex || item.iconWidget != null) return dot;
     return ColorFiltered(colorFilter: _greyScaleColorFilter, child: dot);
