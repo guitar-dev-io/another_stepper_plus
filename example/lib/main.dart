@@ -1,6 +1,9 @@
 import 'package:another_stepper_plus/another_stepper_plus.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'checkout_page.dart';
+import 'delivery_page.dart';
+
 void main() => runApp(const ExampleApp());
 
 /// A named [AnotherStepper] configuration.
@@ -157,51 +160,83 @@ Widget verticalGap(int activeIndex) => AnotherStepper(
   ],
 );
 
-/// Shows all [demos]; the button moves every stepper to its next step.
-class ExampleApp extends StatefulWidget {
+class ExampleApp extends StatelessWidget {
   const ExampleApp({super.key});
 
   @override
-  State<ExampleApp> createState() => _ExampleAppState();
+  Widget build(BuildContext context) {
+    return const MaterialApp(home: GalleryPage());
+  }
 }
 
-class _ExampleAppState extends State<ExampleApp> {
+/// Links to the full screens and shows all [demos].
+///
+/// The button moves every demo to its next step.
+class GalleryPage extends StatefulWidget {
+  const GalleryPage({super.key});
+
+  @override
+  State<GalleryPage> createState() => _GalleryPageState();
+}
+
+class _GalleryPageState extends State<GalleryPage> {
   int _activeIndex = 1;
 
   void _nextStep() {
     setState(() => _activeIndex = (_activeIndex + 1) % orderSteps.length);
   }
 
+  void _open(Widget page) {
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+  }
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(title: const Text('another_stepper_plus')),
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final demo in demos) ...[
-                Text(
-                  demo.title,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+    return Scaffold(
+      appBar: AppBar(title: const Text('another_stepper_plus')),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Card.outlined(
+              clipBehavior: Clip.antiAlias,
+              child: ListTile(
+                leading: const Icon(Icons.local_shipping),
+                title: const Text('Parcel tracking'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _open(const DeliveryPage()),
+              ),
+            ),
+            Card.outlined(
+              clipBehavior: Clip.antiAlias,
+              child: ListTile(
+                leading: const Icon(Icons.shopping_cart),
+                title: const Text('Checkout flow'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _open(const CheckoutPage()),
+              ),
+            ),
+            const SizedBox(height: 24),
+            for (final demo in demos) ...[
+              Text(
+                demo.title,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
                 ),
-                const SizedBox(height: 16),
-                demo.build(_activeIndex),
-                const Divider(height: 48),
-              ],
+              ),
+              const SizedBox(height: 16),
+              demo.build(_activeIndex),
+              const Divider(height: 48),
             ],
-          ),
+          ],
         ),
-        floatingActionButton: FloatingActionButton(
-          onPressed: _nextStep,
-          tooltip: 'Next step',
-          child: const Icon(Icons.arrow_forward),
-        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _nextStep,
+        tooltip: 'Next step',
+        child: const Icon(Icons.arrow_forward),
       ),
     );
   }

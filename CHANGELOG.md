@@ -1,6 +1,7 @@
 ## 1.1.0
 
 - Added `activeDotColor` and `inActiveDotColor` to `AnotherStepper`. The defaults keep the previous colors.
+- Added parcel tracking and checkout screens to the example app.
 
 ## 1.0.1
 

@@ -10,6 +10,15 @@ dependencies:
   material_ui: ^1.11.0
 ```
 
+## Real-world screens
+
+Both are complete, working screens in the example app.
+
+| Parcel tracking | Checkout flow |
+| --- | --- |
+| ![Parcel tracking](screenshots/delivery.png) | ![Checkout flow](screenshots/checkout.png) |
+| Vertical stepper with status icons and times. [Source](example/lib/delivery_page.dart) | Horizontal stepper driving a cart, address form, payment and review. [Source](example/lib/checkout_page.dart) |
+
 ## Examples
 
 Every example below is in the runnable app in [`example/lib/main.dart`](example/lib/main.dart). They share these imports and steps:
