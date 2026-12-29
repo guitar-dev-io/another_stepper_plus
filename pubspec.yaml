@@ -3,6 +3,28 @@ description: A maintained fork of the discontinued another_stepper. Customizable
 version: 1.1.0
 repository: https://github.com/guitar-dev-io/another_stepper_plus
 
+screenshots:
+  - description: Parcel tracking screen with a vertical stepper
+    path: screenshots/delivery.png
+  - description: Checkout flow with a horizontal stepper
+    path: screenshots/checkout.png
+  - description: Horizontal stepper
+    path: screenshots/horizontal.png
+  - description: Vertical stepper
+    path: screenshots/vertical.png
+  - description: Horizontal stepper, inverted
+    path: screenshots/horizontal_inverted.png
+  - description: Vertical stepper, inverted
+    path: screenshots/vertical_inverted.png
+  - description: Custom icons
+    path: screenshots/custom_icons.png
+  - description: Custom dot colors
+    path: screenshots/dot_colors.png
+  - description: Custom bar colors and thickness
+    path: screenshots/bar_style.png
+  - description: Custom text styles
+    path: screenshots/text_styles.png
+
 environment:
   sdk: '>=3.12.0 <4.0.0'
   flutter: '>=3.0.0'
