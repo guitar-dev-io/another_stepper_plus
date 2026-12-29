@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'stepper_data.dart';
 import 'stepper_dot.dart';
+import 'stepper_styles.dart';
 
 class VerticalStepperItem extends StatelessWidget {
   /// Stepper Item to show vertical stepper
@@ -38,10 +39,14 @@ class VerticalStepperItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(children: isInverted ? getInvertedChildren() : getChildren());
+    return Row(
+      children: isInverted
+          ? getInvertedChildren(context)
+          : getChildren(context),
+    );
   }
 
-  List<Widget> getChildren() {
+  List<Widget> getChildren(BuildContext context) {
     return [
       Column(
         children: [
@@ -82,13 +87,7 @@ class VerticalStepperItem extends StatelessWidget {
               Text(
                 item.title!.text,
                 textAlign: TextAlign.start,
-                style:
-                    item.title!.textStyle ??
-                    const TextStyle(
-                      fontSize: 14,
-                      color: Colors.black,
-                      fontWeight: FontWeight.w600,
-                    ),
+                style: item.title!.textStyle ?? defaultTitleStyle(context),
               ),
             if (item.subtitle != null) ...[
               const SizedBox(height: 8),
@@ -96,12 +95,7 @@ class VerticalStepperItem extends StatelessWidget {
                 item.subtitle!.text,
                 textAlign: TextAlign.start,
                 style:
-                    item.subtitle!.textStyle ??
-                    const TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey,
-                      fontWeight: FontWeight.w500,
-                    ),
+                    item.subtitle!.textStyle ?? defaultSubtitleStyle(context),
               ),
             ],
           ],
@@ -110,5 +104,6 @@ class VerticalStepperItem extends StatelessWidget {
     ];
   }
 
-  List<Widget> getInvertedChildren() => getChildren().reversed.toList();
+  List<Widget> getInvertedChildren(BuildContext context) =>
+      getChildren(context).reversed.toList();
 }

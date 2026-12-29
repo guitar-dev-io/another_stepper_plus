@@ -32,6 +32,36 @@ Future<void> _capture(GlobalKey key, String name) async {
   await expectLater(image, matchesGoldenFile('../../screenshots/$name.png'));
 }
 
+/// Shows [stepper] at its natural height and returns the key to capture.
+Future<GlobalKey> _pumpStepper(
+  WidgetTester tester,
+  Widget stepper, {
+  ThemeData? theme,
+  Color background = Colors.white,
+}) async {
+  tester.view.physicalSize = const Size(400, 800);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final key = GlobalKey();
+  await tester.pumpWidget(
+    MaterialApp(
+      theme: theme,
+      home: Scaffold(
+        body: SingleChildScrollView(
+          child: RepaintBoundary(
+            key: key,
+            child: ColoredBox(
+              color: background,
+              child: Padding(padding: const EdgeInsets.all(16), child: stepper),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  return key;
+}
+
 /// Shows [page] on a phone sized screen and returns the key to capture.
 Future<GlobalKey> _pumpPhone(WidgetTester tester, Widget page) async {
   tester.view.physicalSize = const Size(390, 760);
@@ -60,32 +90,21 @@ void main() {
 
   for (final demo in demos) {
     testWidgets(demo.id, (tester) async {
-      tester.view.physicalSize = const Size(400, 800);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-
-      final key = GlobalKey();
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: RepaintBoundary(
-                key: key,
-                child: ColoredBox(
-                  color: Colors.white,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: demo.build(1),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
+      final key = await _pumpStepper(tester, demo.build(1));
       await _capture(key, demo.id);
     });
   }
+
+  testWidgets('dark_mode', (tester) async {
+    final theme = ThemeData.dark();
+    final key = await _pumpStepper(
+      tester,
+      horizontal(1),
+      theme: theme,
+      background: theme.colorScheme.surface,
+    );
+    await _capture(key, 'dark_mode');
+  });
 
   testWidgets('delivery', (tester) async {
     final key = await _pumpPhone(tester, const DeliveryPage());

@@ -64,7 +64,7 @@ AnotherStepper(
 
 ### Horizontal, inverted
 
-`inverted` puts the text below the bar.
+`inverted` puts the text below the bar, title first.
 
 ![Horizontal, inverted](screenshots/horizontal_inverted.png)
 
@@ -169,7 +169,7 @@ AnotherStepper(
 
 ### Text styles
 
-Each title and subtitle takes its own `textStyle`.
+Each title and subtitle takes its own `textStyle`. Without one, the colors come from the theme.
 
 ![Text styles](screenshots/text_styles.png)
 
@@ -225,6 +225,26 @@ AnotherStepper(
     StepperData(title: StepperText('Washing')),
     StepperData(title: StepperText('Delivered')),
   ],
+)
+```
+
+### Dark mode
+
+Default text colors follow the theme, so no extra options are needed.
+
+![Dark mode](screenshots/dark_mode.png)
+
+```dart
+MaterialApp(
+  theme: ThemeData.light(),
+  darkTheme: ThemeData.dark(),
+  home: Scaffold(
+    body: AnotherStepper(
+      stepperDirection: Axis.horizontal,
+      activeIndex: 1,
+      stepperList: steps,
+    ),
+  ),
 )
 ```
 

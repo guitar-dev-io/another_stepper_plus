@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'stepper_data.dart';
 import 'stepper_dot.dart';
+import 'stepper_styles.dart';
 
 class HorizontalStepperItem extends StatelessWidget {
   /// Stepper Item to show horizontal stepper
@@ -36,83 +37,73 @@ class HorizontalStepperItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final text = _buildText(context);
+    final gap = SizedBox(
+      height: item.subtitle != null ? 8 : (item.title != null ? 4 : 0),
+    );
     return Flexible(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: isInverted
             ? MainAxisAlignment.start
             : MainAxisAlignment.end,
-        children: isInverted ? getInvertedChildren() : getChildren(),
+        children: isInverted
+            ? [_buildBar(), gap, ...text]
+            : [...text, gap, _buildBar()],
       ),
     );
   }
 
-  List<Widget> getChildren() {
+  /// Title above subtitle, on either side of the bar.
+  List<Widget> _buildText(BuildContext context) {
     return [
-      if (item.title != null) ...[
-        SizedBox(
-          child: Text(
-            item.title!.text,
-            textAlign: TextAlign.center,
-            style:
-                item.title!.textStyle ??
-                const TextStyle(
-                  fontSize: 14,
-                  color: Colors.black,
-                  fontWeight: FontWeight.w600,
-                ),
-          ),
+      if (item.title != null)
+        Text(
+          item.title!.text,
+          textAlign: TextAlign.center,
+          style: item.title!.textStyle ?? defaultTitleStyle(context),
         ),
+      if (item.title != null && item.subtitle != null)
         const SizedBox(height: 4),
-      ],
-      if (item.subtitle != null) ...[
-        SizedBox(
-          child: Text(
-            item.subtitle!.text,
-            textAlign: TextAlign.center,
-            style:
-                item.subtitle!.textStyle ??
-                const TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey,
-                  fontWeight: FontWeight.w500,
-                ),
-          ),
+      if (item.subtitle != null)
+        Text(
+          item.subtitle!.text,
+          textAlign: TextAlign.center,
+          style: item.subtitle!.textStyle ?? defaultSubtitleStyle(context),
         ),
-        const SizedBox(height: 8),
-      ],
-      Row(
-        children: [
-          Flexible(
-            child: Container(
-              color: index == 0
-                  ? Colors.transparent
-                  : (index <= activeIndex ? activeBarColor : inActiveBarColor),
-              height: barHeight,
-            ),
-          ),
-          DotProvider(
-            activeIndex: activeIndex,
-            index: index,
-            item: item,
-            totalLength: totalLength,
-            activeColor: activeDotColor,
-            inActiveColor: inActiveDotColor,
-            iconHeight: iconHeight,
-            iconWidth: iconWidth,
-          ),
-          Flexible(
-            child: Container(
-              color: index == totalLength - 1
-                  ? Colors.transparent
-                  : (index < activeIndex ? activeBarColor : inActiveBarColor),
-              height: barHeight,
-            ),
-          ),
-        ],
-      ),
     ];
   }
 
-  List<Widget> getInvertedChildren() => getChildren().reversed.toList();
+  Widget _buildBar() {
+    return Row(
+      children: [
+        Flexible(
+          child: Container(
+            color: index == 0
+                ? Colors.transparent
+                : (index <= activeIndex ? activeBarColor : inActiveBarColor),
+            height: barHeight,
+          ),
+        ),
+        DotProvider(
+          activeIndex: activeIndex,
+          index: index,
+          item: item,
+          totalLength: totalLength,
+          activeColor: activeDotColor,
+          inActiveColor: inActiveDotColor,
+          iconHeight: iconHeight,
+          iconWidth: iconWidth,
+        ),
+        Flexible(
+          child: Container(
+            color: index == totalLength - 1
+                ? Colors.transparent
+                : (index < activeIndex ? activeBarColor : inActiveBarColor),
+            height: barHeight,
+          ),
+        ),
+      ],
+    );
+  }
 }

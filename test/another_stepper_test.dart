@@ -9,11 +9,13 @@ List<StepperData> _steps() => [
   StepperData(title: StepperText('Three')),
 ];
 
-Future<void> _pump(WidgetTester tester, Widget stepper) => tester.pumpWidget(
-  MaterialApp(
-    home: Scaffold(body: SingleChildScrollView(child: stepper)),
-  ),
-);
+Future<void> _pump(WidgetTester tester, Widget stepper, {ThemeData? theme}) =>
+    tester.pumpWidget(
+      MaterialApp(
+        theme: theme,
+        home: Scaffold(body: SingleChildScrollView(child: stepper)),
+      ),
+    );
 
 /// The fill color of each default dot, in step order.
 List<Color?> _dotColors(WidgetTester tester) => [
@@ -110,6 +112,52 @@ void main() {
         );
         expect(find.byType(StepperDot), findsOneWidget);
         expect(tester.getSize(find.byType(Icon)), const Size(30, 32));
+      });
+
+      for (final theme in [ThemeData.light(), ThemeData.dark()]) {
+        testWidgets('text uses the ${theme.brightness.name} theme', (
+          tester,
+        ) async {
+          await _pump(
+            tester,
+            AnotherStepper(
+              stepperDirection: axis,
+              stepperList: [
+                ..._steps(),
+                StepperData(
+                  title: StepperText(
+                    'Custom',
+                    textStyle: const TextStyle(color: Colors.red),
+                  ),
+                ),
+              ],
+            ),
+            theme: theme,
+          );
+          Color? color(String text) =>
+              tester.widget<Text>(find.text(text)).style!.color;
+          expect(color('One'), theme.colorScheme.onSurface);
+          expect(color('first'), theme.colorScheme.onSurfaceVariant);
+          expect(color('Custom'), Colors.red);
+        });
+      }
+
+      testWidgets('the title is above the subtitle', (tester) async {
+        for (final inverted in [false, true]) {
+          await _pump(
+            tester,
+            AnotherStepper(
+              stepperDirection: axis,
+              inverted: inverted,
+              stepperList: _steps(),
+            ),
+          );
+          expect(
+            tester.getCenter(find.text('One')).dy,
+            lessThan(tester.getCenter(find.text('first')).dy),
+            reason: 'inverted: $inverted',
+          );
+        }
       });
 
       testWidgets('inverted moves the text past the dot', (tester) async {
