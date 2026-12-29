@@ -2,29 +2,26 @@ import 'package:material_ui/material_ui.dart';
 
 import 'stepper_data.dart';
 
-const ColorFilter _greyScaleColorFilter = ColorFilter.matrix(<double>[
-  0.2126, 0.7152, 0.0722, 0, 0, //
-  0.2126, 0.7152, 0.0722, 0, 0,
-  0.2126, 0.7152, 0.0722, 0, 0,
-  0, 0, 0, 1, 0,
-]);
-
 class StepperDot extends StatelessWidget {
   /// Default stepper dot
   const StepperDot({
     required this.index,
     required this.totalLength,
     required this.activeIndex,
+    required this.activeColor,
+    required this.inActiveColor,
     super.key,
   });
 
   final int index;
   final int totalLength;
   final int activeIndex;
+  final Color activeColor;
+  final Color inActiveColor;
 
   @override
   Widget build(BuildContext context) {
-    final color = (index <= activeIndex) ? Colors.blue : Colors.grey;
+    final color = (index <= activeIndex) ? activeColor : inActiveColor;
     return Container(
       height: 18,
       width: 18,
@@ -52,6 +49,8 @@ class DotProvider extends StatelessWidget {
     required this.activeIndex,
     required this.item,
     required this.totalLength,
+    required this.activeColor,
+    required this.inActiveColor,
     this.iconHeight,
     this.iconWidth,
     super.key,
@@ -61,12 +60,14 @@ class DotProvider extends StatelessWidget {
   final int index;
   final int totalLength;
   final int activeIndex;
+  final Color activeColor;
+  final Color inActiveColor;
   final double? iconHeight;
   final double? iconWidth;
 
   @override
   Widget build(BuildContext context) {
-    final dot = SizedBox(
+    return SizedBox(
       height: iconHeight,
       width: iconWidth,
       child:
@@ -75,9 +76,9 @@ class DotProvider extends StatelessWidget {
             index: index,
             totalLength: totalLength,
             activeIndex: activeIndex,
+            activeColor: activeColor,
+            inActiveColor: inActiveColor,
           ),
     );
-    if (index <= activeIndex || item.iconWidget != null) return dot;
-    return ColorFiltered(colorFilter: _greyScaleColorFilter, child: dot);
   }
 }

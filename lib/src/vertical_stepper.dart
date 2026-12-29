@@ -14,6 +14,8 @@ class VerticalStepperItem extends StatelessWidget {
     required this.isInverted,
     required this.activeBarColor,
     required this.inActiveBarColor,
+    required this.activeDotColor,
+    required this.inActiveDotColor,
     required this.barWidth,
     required this.iconHeight,
     required this.iconWidth,
@@ -28,6 +30,8 @@ class VerticalStepperItem extends StatelessWidget {
   final bool isInverted;
   final Color activeBarColor;
   final Color inActiveBarColor;
+  final Color activeDotColor;
+  final Color inActiveDotColor;
   final double barWidth;
   final double iconHeight;
   final double iconWidth;
@@ -53,6 +57,8 @@ class VerticalStepperItem extends StatelessWidget {
             index: index,
             item: item,
             totalLength: totalLength,
+            activeColor: activeDotColor,
+            inActiveColor: inActiveDotColor,
             iconHeight: iconHeight,
             iconWidth: iconWidth,
           ),

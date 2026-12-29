@@ -14,6 +14,8 @@ class AnotherStepper extends StatelessWidget {
     this.inverted = false,
     this.activeBarColor = Colors.blue,
     this.inActiveBarColor = Colors.grey,
+    this.activeDotColor = Colors.blue,
+    this.inActiveDotColor = Colors.grey,
     this.barThickness = 2,
     this.iconHeight = 20,
     this.iconWidth = 20,
@@ -35,6 +37,16 @@ class AnotherStepper extends StatelessWidget {
 
   final Color activeBarColor;
   final Color inActiveBarColor;
+
+  /// Color of the default dot for steps up to and including [activeIndex].
+  ///
+  /// Has no effect on steps with a [StepperData.iconWidget].
+  final Color activeDotColor;
+
+  /// Color of the default dot for steps after [activeIndex].
+  ///
+  /// Has no effect on steps with a [StepperData.iconWidget].
+  final Color inActiveDotColor;
 
   /// Bar width/thickness/height.
   final double barThickness;
@@ -69,6 +81,8 @@ class AnotherStepper extends StatelessWidget {
         isInverted: inverted,
         inActiveBarColor: inActiveBarColor,
         activeBarColor: activeBarColor,
+        activeDotColor: activeDotColor,
+        inActiveDotColor: inActiveDotColor,
         barHeight: barThickness,
         iconHeight: iconHeight,
         iconWidth: iconWidth,
@@ -83,6 +97,8 @@ class AnotherStepper extends StatelessWidget {
       isInverted: inverted,
       inActiveBarColor: inActiveBarColor,
       activeBarColor: activeBarColor,
+      activeDotColor: activeDotColor,
+      inActiveDotColor: inActiveDotColor,
       barWidth: barThickness,
       iconHeight: iconHeight,
       iconWidth: iconWidth,

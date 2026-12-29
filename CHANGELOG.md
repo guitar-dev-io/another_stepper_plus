@@ -1,3 +1,7 @@
+## 1.1.0
+
+- Added `activeDotColor` and `inActiveDotColor` to `AnotherStepper`. The defaults keep the previous colors.
+
 ## 1.0.1
 
 - Added an example app and README screenshots covering every option.

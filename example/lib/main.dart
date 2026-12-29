@@ -22,6 +22,7 @@ final List<Demo> demos = [
   Demo('horizontal_inverted', 'Horizontal, inverted', horizontalInverted),
   Demo('vertical_inverted', 'Vertical, inverted', verticalInverted),
   Demo('bar_style', 'Bar colors and thickness', barStyle),
+  Demo('dot_colors', 'Dot colors', dotColors),
   Demo('custom_icons', 'Custom icons', customIcons),
   Demo('text_styles', 'Text styles', textStyles),
   Demo('vertical_gap', 'Vertical gap, titles only', verticalGap),
@@ -65,6 +66,16 @@ Widget barStyle(int activeIndex) => AnotherStepper(
   activeBarColor: Colors.green,
   inActiveBarColor: Colors.orange.shade200,
   barThickness: 6,
+  stepperList: orderSteps,
+);
+
+Widget dotColors(int activeIndex) => AnotherStepper(
+  stepperDirection: Axis.horizontal,
+  activeIndex: activeIndex,
+  activeDotColor: Colors.green,
+  inActiveDotColor: Colors.orange,
+  activeBarColor: Colors.green,
+  inActiveBarColor: Colors.orange.shade200,
   stepperList: orderSteps,
 );
 

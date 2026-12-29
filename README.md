@@ -6,7 +6,7 @@ Maintained fork of the discontinued [`another_stepper`](https://pub.dev/packages
 
 ```yaml
 dependencies:
-  another_stepper_plus: ^1.0.1
+  another_stepper_plus: ^1.1.0
   material_ui: ^1.11.0
 ```
 
@@ -85,7 +85,7 @@ AnotherStepper(
 
 ### Bar colors and thickness
 
-These options style the bars. To change the dots, use custom icons.
+These options style the bars only. See dot colors below for the dots.
 
 ![Bar colors and thickness](screenshots/bar_style.png)
 
@@ -96,6 +96,24 @@ AnotherStepper(
   activeBarColor: Colors.green,
   inActiveBarColor: Colors.orange.shade200,
   barThickness: 6,
+  stepperList: steps,
+)
+```
+
+### Dot colors
+
+`activeDotColor` and `inActiveDotColor` color the default dots. Steps with an `iconWidget` are not affected.
+
+![Dot colors](screenshots/dot_colors.png)
+
+```dart
+AnotherStepper(
+  stepperDirection: Axis.horizontal,
+  activeIndex: 1,
+  activeDotColor: Colors.green,
+  inActiveDotColor: Colors.orange,
+  activeBarColor: Colors.green,
+  inActiveBarColor: Colors.orange.shade200,
   stepperList: steps,
 )
 ```
